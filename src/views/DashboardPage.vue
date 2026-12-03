@@ -21,7 +21,7 @@
             <ion-card class="summary-card">
               <ion-card-content>
                 <ion-text color="medium"><small>Income</small></ion-text>
-                <h2 class="ion-no-margin" style="color: var(--ion-color-success)">
+                <h2 class="ion-no-margin income-value">
                   {{ formatCurrency(monthIncome, settings.currency) }}
                 </h2>
               </ion-card-content>
@@ -31,7 +31,7 @@
             <ion-card class="summary-card">
               <ion-card-content>
                 <ion-text color="medium"><small>Expenses</small></ion-text>
-                <h2 class="ion-no-margin" style="color: var(--ion-color-danger)">
+                <h2 class="ion-no-margin expense-value">
                   {{ formatCurrency(monthExpense, settings.currency) }}
                 </h2>
               </ion-card-content>
@@ -214,6 +214,12 @@ onMounted(async () => {
 .summary-card {
   margin: 4px;
   text-align: center;
+}
+.income-value {
+  color: var(--ion-color-success);
+}
+.expense-value {
+  color: var(--ion-color-danger);
 }
 .budget-row {
   margin-bottom: 14px;

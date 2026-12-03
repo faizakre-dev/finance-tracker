@@ -2,3 +2,132 @@
  * Ionic theme variables — override Ionic defaults here.
  * See https://ionicframework.com/docs/theming/ for available variables.
  */
+
+:root {
+  --ion-color-primary: #1e40af;
+  --ion-color-primary-rgb: 30, 64, 175;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1a389a;
+  --ion-color-primary-tint: #3553b7;
+
+  --ion-color-secondary: #3b82f6;
+  --ion-color-secondary-rgb: 59, 130, 246;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #3472d8;
+  --ion-color-secondary-tint: #4f8ef7;
+
+  --ion-color-success: #059669;
+  --ion-color-success-rgb: 5, 150, 105;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #05845c;
+  --ion-color-success-tint: #1fa078;
+
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220, 38, 38;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #c22022;
+  --ion-color-danger-tint: #df3b3b;
+
+  --app-background: #eef4ff;
+  --app-background-accent: rgba(59, 130, 246, 0.16);
+  --app-surface: rgba(255, 255, 255, 0.76);
+  --app-surface-strong: rgba(255, 255, 255, 0.9);
+  --app-text: #0f172a;
+  --app-muted: #475569;
+  --app-border: rgba(30, 64, 175, 0.14);
+  --app-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
+  --app-radius: 20px;
+  --app-chart-fallback: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #93c5fd;
+    --ion-color-primary-rgb: 147, 197, 253;
+    --ion-color-primary-contrast: #0f172a;
+    --ion-color-primary-contrast-rgb: 15, 23, 42;
+    --ion-color-primary-shade: #81addf;
+    --ion-color-primary-tint: #9ecafd;
+
+    --app-background: #0f172a;
+    --app-background-accent: rgba(59, 130, 246, 0.22);
+    --app-surface: rgba(25, 33, 52, 0.78);
+    --app-surface-strong: rgba(25, 33, 52, 0.94);
+    --app-text: #f8fafc;
+    --app-muted: #cbd5e1;
+    --app-border: rgba(255, 255, 255, 0.14);
+    --app-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    --app-chart-fallback: #94a3b8;
+  }
+}
+
+ion-app {
+  color: var(--app-text);
+  background:
+    radial-gradient(circle at 8% 0%, var(--app-background-accent), transparent 34%),
+    var(--app-background);
+}
+
+ion-content {
+  --background: transparent;
+  color: var(--app-text);
+}
+
+ion-toolbar,
+ion-tab-bar,
+ion-card,
+ion-item {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  border-color: var(--app-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+ion-toolbar,
+ion-tab-bar {
+  border-bottom: 1px solid var(--app-border);
+}
+
+ion-tab-bar {
+  border-top: 1px solid var(--app-border);
+}
+
+ion-card {
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+ion-card-title,
+ion-card-subtitle,
+ion-label,
+ion-note,
+ion-text {
+  color: var(--app-text);
+}
+
+ion-text[color="medium"],
+ion-item ion-label p,
+ion-card-subtitle {
+  color: var(--app-muted);
+}
+
+ion-button {
+  --border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
