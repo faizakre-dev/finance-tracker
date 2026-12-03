@@ -174,11 +174,22 @@ export class BudgetRepository {
   }
 
   async create(budget: Omit<Budget, "id">): Promise<Budget> {
+    const budgets = await this.getAll();
+    const existing = budgets.find(
+      (item) => item.categoryId === budget.categoryId && item.month === budget.month,
+    );
+    if (existing) {
+      const updated = { ...existing, limit: budget.limit };
+      localStorageAdapter.set(
+        BUDGETS_KEY,
+        budgets.map((item) => (item.id === existing.id ? updated : item)),
+      );
+      return updated;
+    }
     const newBudget: Budget = {
       ...budget,
       id: generateId(),
     };
-    const budgets = await this.getAll();
     localStorageAdapter.set(BUDGETS_KEY, [...budgets, newBudget]);
     return newBudget;
   }

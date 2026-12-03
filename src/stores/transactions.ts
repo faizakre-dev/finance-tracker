@@ -117,7 +117,12 @@ export const useBudgetsStore = defineStore("budgets", () => {
 
   async function addBudget(data: Omit<Budget, "id">) {
     const budget = await budgetRepository.create(data);
-    budgets.value.push(budget);
+    const index = budgets.value.findIndex((item) => item.id === budget.id);
+    if (index === -1) {
+      budgets.value.push(budget);
+    } else {
+      budgets.value[index] = budget;
+    }
     return budget;
   }
 

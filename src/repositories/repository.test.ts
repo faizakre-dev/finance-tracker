@@ -125,6 +125,24 @@ describe("BudgetRepository", () => {
     expect(updated?.limit).toBe(500);
     expect(await budgetRepository.delete(budget.id)).toBe(true);
   });
+
+  it("upserts budgets for the same month and category", async () => {
+    const first = await budgetRepository.create({
+      categoryId: "cat-food",
+      month: "2026-10",
+      limit: 300,
+    });
+    const second = await budgetRepository.create({
+      categoryId: "cat-food",
+      month: "2026-10",
+      limit: 450,
+    });
+
+    expect(second.id).toBe(first.id);
+    expect(await budgetRepository.getByMonth("2026-10")).toEqual([
+      { id: first.id, categoryId: "cat-food", month: "2026-10", limit: 450 },
+    ]);
+  });
 });
 
 describe("SettingsRepository", () => {
