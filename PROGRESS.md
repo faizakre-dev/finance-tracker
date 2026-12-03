@@ -13,7 +13,7 @@ _Last updated: 2026-12-03_
 | iOS                      | ⏸️ project generated, needs macOS/Xcode to build                  |
 | Data layer               | ✅ local-only (`localStorage` behind repositories)                |
 | Cloud sync (backend API) | ⬜ not started (future)                                           |
-| Git                      | ✅ fixes committed on `main`                                      |
+| Git                      | ✅ UI overhaul committed on `main`                                |
 
 ## Milestones
 
@@ -38,7 +38,7 @@ _Last updated: 2026-12-03_
 - **Budgets**: per-category monthly limits, progress vs actual, over-budget highlight (`src/views/BudgetsPage.vue`, `BudgetForm.vue`, `BudgetProgressCard.vue`).
 - **Dashboard**: month income/expense/balance cards, budget progress, chart.js doughnut by category, recent transactions.
 - **Settings**: category CRUD (icon + color), currency selection.
-- **Design system**: tokenized glassmorphism theme with semantic light/dark colors, translucent surfaces, reduced-motion handling, and centralized styling (`src/theme/variables.css`).
+- **Design system**: tokenized Fintech Neon theme with light-first violet/cyan surfaces, OLED dark mode, Plus Jakarta Sans, reduced-motion handling, and centralized styling (`src/theme/`).
 - **Reliability/accessibility**: unique month-picker IDs, labeled icon actions, accessible chart summaries, inline form save/error states, local-date defaults, category deletion guards, and budget upserts.
 - **Storage**: `localStorage` behind async repositories + seed default categories (`src/repositories/`). Designed to swap in a cloud-sync implementation later behind the same interfaces.
 - **State**: Pinia stores (`src/stores/`).
@@ -46,10 +46,11 @@ _Last updated: 2026-12-03_
 
 ## Verification
 
-- `vue-tsc --noEmit` — clean
-- `vitest run` — clean
+- `pnpm exec vp check --fix` — clean
+- `pnpm test` — 4 files / 25 tests passed
+- `pnpm build` — clean; emits the existing large UI chunk warning
+- Transactions browser QA — clean at 390px in light and dark mode; no overflow or undersized targets
 - `git diff --check` — clean
-- `vp check` / `vp test` / `vp build` — not rerun through Vite+ because the local native Vite+ binding is missing and pnpm is unavailable in this environment.
 
 ## Blockers
 
@@ -64,7 +65,7 @@ _Last updated: 2026-12-03_
 1. Capture and fix the Android Gradle error; run the app on an emulator/device.
 2. Verify budgets/transactions/dashboard behaviour on Android.
 3. Re-run the full Vite+ check/test/build pipeline after restoring the native binding.
-4. Restore app icon/splash (`@capacitor/assets`) and continue theming polish.
+4. Restore app icon/splash (`@capacitor/assets`) and continue native theming polish.
 5. Backend API + auth + cloud sync across web/Android/iOS, implemented behind the repository layer.
 
 ## Environment notes
