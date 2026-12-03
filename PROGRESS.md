@@ -6,14 +6,14 @@ _Last updated: 2026-12-03_
 
 ## Snapshot
 
-| Area                     | State                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------- |
-| Web app                  | ✅ built & running                                                                |
-| Android                  | ⚠️ project generated, native build not revalidated (see Blockers)                  |
-| iOS                      | ⏸️ project generated, needs macOS/Xcode to build                                  |
-| Data layer               | ✅ local-only (`localStorage` behind repositories)                                |
-| Cloud sync (backend API) | ⬜ not started (future)                                                           |
-| Git                      | ✅ fixes committed on `main`                                                        |
+| Area                     | State                                                             |
+| ------------------------ | ----------------------------------------------------------------- |
+| Web app                  | ✅ built & running                                                |
+| Android                  | ⚠️ project generated, native build not revalidated (see Blockers) |
+| iOS                      | ⏸️ project generated, needs macOS/Xcode to build                  |
+| Data layer               | ✅ local-only (`localStorage` behind repositories)                |
+| Cloud sync (backend API) | ⬜ not started (future)                                           |
+| Git                      | ✅ fixes committed on `main`                                      |
 
 ## Milestones
 

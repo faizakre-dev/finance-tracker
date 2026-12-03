@@ -33,12 +33,7 @@
       <input v-model="form.color" type="color" class="color-input" :disabled="saving" />
     </ion-item>
     <ion-text v-if="error" color="danger" role="alert">{{ error }}</ion-text>
-    <ion-button
-      expand="block"
-      class="ion-margin-top"
-      :disabled="saving || !isValid"
-      @click="save"
-    >
+    <ion-button expand="block" class="ion-margin-top" :disabled="saving || !isValid" @click="save">
       {{ saving ? "Saving..." : isEdit ? "Update" : "Save" }}
     </ion-button>
   </ion-content>
