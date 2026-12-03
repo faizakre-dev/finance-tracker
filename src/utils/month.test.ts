@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vite-plus/test";
-import { getCurrentDate, getCurrentMonth, parseMonth, formatMonth } from "./month";
+import {
+  getCurrentDate,
+  getCurrentMonth,
+  parseMonth,
+  formatMonth,
+  formatMonthShort,
+  shiftMonth,
+} from "./month";
 
 describe("month utils", () => {
   it("getCurrentMonth returns YYYY-MM", () => {
@@ -18,5 +25,18 @@ describe("month utils", () => {
     const label = formatMonth("2026-10");
     expect(label).toContain("2026");
     expect(label).toContain("October");
+  });
+
+  it("formatMonthShort returns a compact label", () => {
+    const label = formatMonthShort("2026-10");
+    expect(label).toContain("2026");
+    expect(label).toContain("Oct");
+  });
+
+  it("shiftMonth crosses year boundaries in both directions", () => {
+    expect(shiftMonth("2026-01", -1)).toBe("2025-12");
+    expect(shiftMonth("2026-12", 1)).toBe("2027-01");
+    expect(shiftMonth("2026-07", 0)).toBe("2026-07");
+    expect(shiftMonth("2026-03", -14)).toBe("2025-01");
   });
 });
