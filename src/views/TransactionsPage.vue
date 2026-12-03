@@ -4,7 +4,7 @@
       <ion-toolbar>
         <ion-title>Transactions</ion-title>
         <ion-buttons slot="end">
-          <ion-button @click="openAddModal">
+          <ion-button aria-label="Add transaction" @click="openAddModal">
             <ion-icon slot="icon-only" :icon="add"></ion-icon>
           </ion-button>
         </ion-buttons>

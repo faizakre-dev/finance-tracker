@@ -4,7 +4,7 @@
       <ion-toolbar>
         <ion-title>Budgets</ion-title>
         <ion-buttons slot="end">
-          <ion-button @click="openAddModal">
+          <ion-button aria-label="Add budget" @click="openAddModal">
             <ion-icon slot="icon-only" :icon="add"></ion-icon>
           </ion-button>
         </ion-buttons>
