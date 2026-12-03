@@ -2,28 +2,51 @@
   <ion-page>
     <ion-tabs>
       <ion-router-outlet />
-      <ion-tab-bar slot="bottom">
+      <ion-tab-bar slot="bottom" class="app-tabbar">
         <ion-tab-button tab="dashboard" href="/tabs/dashboard">
-          <ion-icon :icon="pieChart" />
+          <ion-icon :icon="pieChartOutline" />
           <ion-label>Dashboard</ion-label>
         </ion-tab-button>
 
         <ion-tab-button tab="transactions" href="/tabs/transactions">
-          <ion-icon :icon="receipt" />
+          <ion-icon :icon="receiptOutline" />
           <ion-label>Transactions</ion-label>
         </ion-tab-button>
 
+        <button
+          type="button"
+          class="tab-add"
+          aria-label="Add transaction"
+          @click="ui.openTransactionComposer()"
+        >
+          <span class="tab-add__button" aria-hidden="true">
+            <ion-icon :icon="add" />
+          </span>
+          <span>Add</span>
+        </button>
+
         <ion-tab-button tab="budgets" href="/tabs/budgets">
-          <ion-icon :icon="wallet" />
+          <ion-icon :icon="walletOutline" />
           <ion-label>Budgets</ion-label>
         </ion-tab-button>
 
         <ion-tab-button tab="settings" href="/tabs/settings">
-          <ion-icon :icon="settingsIcon" />
+          <ion-icon :icon="settingsOutline" />
           <ion-label>Settings</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
+
+    <TransactionComposer />
+
+    <ion-toast
+      :is-open="ui.toastOpen"
+      :message="ui.toastMessage"
+      :color="ui.toastColor"
+      :duration="2400"
+      position="top"
+      @did-dismiss="ui.dismissToast()"
+    />
   </ion-page>
 </template>
 
@@ -36,6 +59,17 @@ import {
   IonTabButton,
   IonLabel,
   IonIcon,
+  IonToast,
 } from "@ionic/vue";
-import { pieChart, receipt, wallet, settings as settingsIcon } from "ionicons/icons";
+import {
+  add,
+  pieChartOutline,
+  receiptOutline,
+  settingsOutline,
+  walletOutline,
+} from "ionicons/icons";
+import TransactionComposer from "@/components/TransactionComposer.vue";
+import { useUiStore } from "@/stores/ui";
+
+const ui = useUiStore();
 </script>

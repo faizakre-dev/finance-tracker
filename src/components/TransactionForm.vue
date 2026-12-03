@@ -70,6 +70,7 @@ import { getCurrentDate } from "@/utils/month";
 const props = defineProps<{
   transaction?: Transaction | null;
   categories: Category[];
+  defaultType?: "expense" | "income";
   saving?: boolean;
   error?: string;
 }>();
@@ -79,7 +80,7 @@ const emit = defineEmits<{
 }>();
 
 const form = ref({
-  type: "expense" as "expense" | "income",
+  type: (props.defaultType ?? "expense") as "expense" | "income",
   amount: 0,
   categoryId: "",
   date: getCurrentDate(),
@@ -106,7 +107,7 @@ watch(
       };
     } else {
       form.value = {
-        type: "expense",
+        type: props.defaultType ?? "expense",
         amount: 0,
         categoryId: "",
         date: getCurrentDate(),
