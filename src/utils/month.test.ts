@@ -1,9 +1,13 @@
 import { describe, it, expect } from "vite-plus/test";
-import { getCurrentMonth, parseMonth, formatMonth } from "./month";
+import { getCurrentDate, getCurrentMonth, parseMonth, formatMonth } from "./month";
 
 describe("month utils", () => {
   it("getCurrentMonth returns YYYY-MM", () => {
     expect(getCurrentMonth()).toMatch(/^\d{4}-\d{2}$/);
+  });
+
+  it("getCurrentDate returns the local date in YYYY-MM-DD format", () => {
+    expect(getCurrentDate()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("parseMonth splits year and month", () => {

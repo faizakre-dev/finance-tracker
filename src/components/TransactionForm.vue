@@ -57,6 +57,7 @@ import {
 } from "@ionic/vue";
 import { ref, computed, watch } from "vue";
 import type { Transaction, Category } from "@/repositories/types";
+import { getCurrentDate } from "@/utils/month";
 
 const props = defineProps<{
   transaction?: Transaction | null;
@@ -71,7 +72,7 @@ const form = ref({
   type: "expense" as "expense" | "income",
   amount: 0,
   categoryId: "",
-  date: new Date().toISOString().substring(0, 10),
+  date: getCurrentDate(),
   note: "",
 });
 
@@ -98,7 +99,7 @@ watch(
         type: "expense",
         amount: 0,
         categoryId: "",
-        date: new Date().toISOString().substring(0, 10),
+        date: getCurrentDate(),
         note: "",
       };
     }
