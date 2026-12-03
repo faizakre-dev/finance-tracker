@@ -1,3 +1,5 @@
+export const defaultCategoryColor = "#64748b";
+
 /** Convert a #rgb/#rrggbb color to an rgba string with the given alpha. */
 export function hexToRgba(hex: string, alpha: number): string {
   const value = hex.trim().replace(/^#/, "");

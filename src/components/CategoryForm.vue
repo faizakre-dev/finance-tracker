@@ -154,7 +154,7 @@ const form = ref({
   name: "",
   type: "expense" as Category["type"],
   icon: "pricetag",
-  color: categoryColors[0] ?? "#6d4aff",
+  color: categoryColors[0]!,
 });
 const nameTouched = ref(false);
 
@@ -198,7 +198,7 @@ watch(
         name: "",
         type: "expense",
         icon: "pricetag",
-        color: categoryColors[0] ?? "#6d4aff",
+        color: categoryColors[0]!,
       };
     }
   },
@@ -305,9 +305,9 @@ function save() {
   max-width: 52px;
   border: 2px solid transparent;
   border-radius: 50%;
-  color: #fff;
+  color: var(--text-on-brand);
   font-size: 1.15rem;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px var(--hero-border);
   transition:
     transform var(--dur-fast) var(--ease),
     box-shadow var(--dur) var(--ease);

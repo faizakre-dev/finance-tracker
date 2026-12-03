@@ -14,7 +14,7 @@ import { computed } from "vue";
 import { IonIcon } from "@ionic/vue";
 import type { Category } from "@/repositories/types";
 import { iconForCategory } from "@/utils/icons";
-import { hexToRgba } from "@/utils/color";
+import { defaultCategoryColor, hexToRgba } from "@/utils/color";
 
 const props = withDefaults(
   defineProps<{
@@ -24,7 +24,7 @@ const props = withDefaults(
   { category: null, size: "md" },
 );
 
-const accent = computed(() => props.category?.color || "#64748b");
+const accent = computed(() => props.category?.color || defaultCategoryColor);
 const tint = computed(() => hexToRgba(accent.value, 0.14));
 const icon = computed(() => iconForCategory(props.category?.icon));
 </script>

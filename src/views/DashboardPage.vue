@@ -269,6 +269,7 @@ import { useSettingsStore } from "@/stores/settings";
 import { useUiStore } from "@/stores/ui";
 import type { Budget, Transaction, Category } from "@/repositories/types";
 import { formatCurrency } from "@/utils/currency";
+import { defaultCategoryColor } from "@/utils/color";
 import { formatMonth, formatMonthShort, getCurrentMonth } from "@/utils/month";
 import { formatDayLabel } from "@/utils/transactions";
 import { computeBudgetStatus, sumExpensesByCategory } from "@/utils/budget";
@@ -425,7 +426,7 @@ const chartLabels = computed(() =>
 const chartValues = computed(() => [...expenseByCategory.value.values()]);
 const chartColors = computed(() =>
   [...expenseByCategory.value.keys()].map(
-    (id) => categories.value.find((c: Category) => c.id === id)?.color || "#64748b",
+    (id) => categories.value.find((c: Category) => c.id === id)?.color || defaultCategoryColor,
   ),
 );
 
@@ -500,7 +501,7 @@ onMounted(async () => {
 }
 
 .hero-amount--negative {
-  color: #fecdd3;
+  color: var(--hero-negative);
 }
 
 .hero-split {
@@ -546,14 +547,14 @@ onMounted(async () => {
   margin-top: var(--s-5);
   overflow: hidden;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--hero-meter);
 }
 
 .hero-meter span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  background: var(--hero-meter-fill);
   transition: width var(--dur-slow) var(--ease);
 }
 
@@ -593,9 +594,9 @@ onMounted(async () => {
 }
 
 .hero-action--primary {
-  border-color: #fff;
-  background: #fff;
-  color: #171235;
+  border-color: var(--hero-action-bg);
+  background: var(--hero-action-bg);
+  color: var(--hero-action-text);
 }
 
 .stat-grid {
