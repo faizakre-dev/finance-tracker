@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vite-plus/test";
+import { LocalStorageCorruptionError, localStorageAdapter } from "./localStorageAdapter";
 
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>();
@@ -28,6 +29,13 @@ beforeEach(() => {
 });
 
 describe("CategoryRepository", () => {
+  it("preserves invalid stored data and reports corruption", () => {
+    localStorage.setItem("ft:categories:v1", "{invalid");
+
+    expect(() => localStorageAdapter.get("categories:v1")).toThrow(LocalStorageCorruptionError);
+    expect(localStorage.getItem("ft:categories:v1")).toBe("{invalid");
+  });
+
   it("seeds default categories on first load", async () => {
     const categories = await categoryRepository.getAll();
     expect(categories.length).toBeGreaterThan(0);

@@ -1,5 +1,12 @@
 const STORAGE_PREFIX = "ft:";
 
+export class LocalStorageCorruptionError extends Error {
+  constructor(key: string) {
+    super(`Invalid stored data for ${key}`);
+    this.name = "LocalStorageCorruptionError";
+  }
+}
+
 export class LocalStorageAdapter {
   get<T>(key: string): T | null {
     const fullKey = `${STORAGE_PREFIX}${key}`;
@@ -8,8 +15,7 @@ export class LocalStorageAdapter {
     try {
       return JSON.parse(item) as T;
     } catch {
-      localStorage.removeItem(fullKey);
-      return null;
+      throw new LocalStorageCorruptionError(key);
     }
   }
 
