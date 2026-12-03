@@ -40,9 +40,11 @@
     <TransactionComposer />
 
     <ion-toast
+      :class="['app-toast', `app-toast--${ui.toastColor}`]"
       :is-open="ui.toastOpen"
       :message="ui.toastMessage"
       :color="ui.toastColor"
+      :icon="ui.toastColor === 'danger' ? alertCircleOutline : checkmarkCircleOutline"
       :duration="2400"
       position="top"
       @did-dismiss="ui.dismissToast()"
@@ -63,6 +65,8 @@ import {
 } from "@ionic/vue";
 import {
   add,
+  alertCircleOutline,
+  checkmarkCircleOutline,
   pieChartOutline,
   receiptOutline,
   settingsOutline,
