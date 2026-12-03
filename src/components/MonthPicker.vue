@@ -103,8 +103,8 @@ function close() {
 .month-switcher__nav {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   color: var(--text-3);
   font-size: 1.05rem;
@@ -122,7 +122,7 @@ function close() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: var(--r-pill);
   font-size: 0.8rem;

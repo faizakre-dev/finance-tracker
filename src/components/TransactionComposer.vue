@@ -8,6 +8,7 @@
       :transaction="ui.editingTransaction"
       :default-type="ui.composerType"
       :categories="categories"
+      :currency="currency"
       :saving="isSaving"
       :error="formError"
       @save="handleSave"
@@ -22,20 +23,23 @@ import { computed, onMounted, ref, watch } from "vue";
 import TransactionForm from "@/components/TransactionForm.vue";
 import { useTransactionsStore } from "@/stores/transactions";
 import { useCategoriesStore } from "@/stores/categories";
+import { useSettingsStore } from "@/stores/settings";
 import { useUiStore } from "@/stores/ui";
 import type { Transaction } from "@/repositories/types";
 
 const ui = useUiStore();
 const transactionsStore = useTransactionsStore();
 const categoriesStore = useCategoriesStore();
+const settingsStore = useSettingsStore();
 
 const isSaving = ref(false);
 const formError = ref("");
 
 const categories = computed(() => categoriesStore.categories);
+const currency = computed(() => settingsStore.settings.currency);
 
 onMounted(async () => {
-  await categoriesStore.load();
+  await Promise.all([categoriesStore.load(), settingsStore.load()]);
 });
 
 watch(
@@ -43,7 +47,7 @@ watch(
   (isOpen) => {
     if (isOpen) {
       formError.value = "";
-      void categoriesStore.load();
+      void Promise.all([categoriesStore.load(), settingsStore.load()]);
     }
   },
 );
