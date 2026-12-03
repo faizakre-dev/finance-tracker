@@ -1,10 +1,6 @@
 import { createRouter, createWebHistory } from "@ionic/vue-router";
 import type { RouteRecordRaw } from "vue-router";
 import TabsPage from "../views/TabsPage.vue";
-import DashboardPage from "../views/DashboardPage.vue";
-import TransactionsPage from "../views/TransactionsPage.vue";
-import BudgetsPage from "../views/BudgetsPage.vue";
-import SettingsPage from "../views/SettingsPage.vue";
 
 const routes: RouteRecordRaw[] = [
   { path: "/", redirect: "/tabs/dashboard" },
@@ -13,10 +9,10 @@ const routes: RouteRecordRaw[] = [
     component: TabsPage,
     children: [
       { path: "", redirect: "/tabs/dashboard" },
-      { path: "dashboard", component: DashboardPage },
-      { path: "transactions", component: TransactionsPage },
-      { path: "budgets", component: BudgetsPage },
-      { path: "settings", component: SettingsPage },
+      { path: "dashboard", component: () => import("../views/DashboardPage.vue") },
+      { path: "transactions", component: () => import("../views/TransactionsPage.vue") },
+      { path: "budgets", component: () => import("../views/BudgetsPage.vue") },
+      { path: "settings", component: () => import("../views/SettingsPage.vue") },
     ],
   },
 ];
