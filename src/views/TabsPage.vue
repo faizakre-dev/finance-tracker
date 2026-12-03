@@ -13,17 +13,17 @@
           <ion-label>Transactions</ion-label>
         </ion-tab-button>
 
-        <button
-          type="button"
+        <ion-tab-button
+          tab="add"
           class="tab-add"
           aria-label="Add transaction"
-          @click="ui.openTransactionComposer()"
+          @click.prevent.stop="ui.openTransactionComposer()"
         >
-          <span class="tab-add__button" aria-hidden="true">
-            <ion-icon :icon="add" />
+          <span class="tab-add__button">
+            <ion-icon :icon="add" aria-hidden="true" />
           </span>
-          <span>Add</span>
-        </button>
+          <ion-label>Add</ion-label>
+        </ion-tab-button>
 
         <ion-tab-button tab="budgets" href="/tabs/budgets">
           <ion-icon :icon="walletOutline" />

@@ -722,6 +722,11 @@ ion-tab-bar.app-tabbar {
   overflow: visible;
 }
 
+ion-tab-bar.app-tabbar > ion-tab-button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 ion-tab-bar.app-tabbar ion-tab-button {
   --padding-top: 7px;
   --padding-bottom: 5px;
@@ -753,15 +758,10 @@ ion-tab-bar.app-tabbar ion-tab-button ion-label {
 }
 
 .tab-add {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 3px;
-  padding-top: 4px;
-  color: var(--text-3);
-  font-size: 0.64rem;
+  --color: var(--text-3);
+  --color-selected: var(--text-3);
+  --padding-top: 4px;
+  --padding-bottom: 5px;
   font-weight: 700;
 }
 
@@ -778,7 +778,8 @@ ion-tab-bar.app-tabbar ion-tab-button ion-label {
   transition: transform var(--dur-fast) var(--ease);
 }
 
-.tab-add:active .tab-add__button {
+.tab-add:active .tab-add__button,
+.tab-add.tab-selected .tab-add__button {
   transform: scale(0.92);
 }
 
