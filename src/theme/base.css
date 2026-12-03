@@ -473,6 +473,19 @@ ion-header.app-header ion-toolbar {
   box-shadow: var(--shadow-brand);
 }
 
+.icon-btn--sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 1.1rem;
+}
+
+.icon-btn--sm:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
 /* --------------------------------------------------------------------------
    Segmented control & chips
    -------------------------------------------------------------------------- */

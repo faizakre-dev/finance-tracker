@@ -184,19 +184,6 @@ const barColor = computed(() => {
   gap: var(--s-1);
 }
 
-.icon-btn--sm {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: transparent;
-  font-size: 1.1rem;
-}
-
-.icon-btn--sm:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
 .budget-card__delete:hover {
   background: var(--negative-soft);
   color: var(--negative);
