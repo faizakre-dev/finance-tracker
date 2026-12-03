@@ -18,11 +18,7 @@ let backButtonHandle: PluginListenerHandle | undefined;
 onMounted(async () => {
   if (Capacitor.getPlatform() !== "android") return;
   backButtonHandle = await CapacitorApp.addListener("backButton", ({ canGoBack }) => {
-    if (canGoBack) {
-      router.back();
-    } else {
-      void CapacitorApp.exitApp();
-    }
+    if (canGoBack) router.back();
   });
 });
 
