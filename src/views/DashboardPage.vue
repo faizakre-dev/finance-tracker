@@ -76,7 +76,12 @@
           <ion-card-title>Spending by category</ion-card-title>
         </ion-card-header>
         <ion-card-content>
-          <CategoryPieChart :labels="chartLabels" :values="chartValues" :colors="chartColors" />
+          <CategoryPieChart
+            :labels="chartLabels"
+            :values="chartValues"
+            :colors="chartColors"
+            :currency="settings.currency"
+          />
         </ion-card-content>
       </ion-card>
 
