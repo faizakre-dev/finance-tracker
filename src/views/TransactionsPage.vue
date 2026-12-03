@@ -56,6 +56,8 @@
         <TransactionForm
           :transaction="editingTransaction"
           :categories="categories"
+          :saving="isSaving"
+          :error="formError"
           @save="handleSave"
           @cancel="closeModal"
         />
@@ -110,6 +112,8 @@ const filterType = ref<"all" | "expense" | "income">("all");
 const filterCategoryId = ref("");
 const isModalOpen = ref(false);
 const editingTransaction = ref<Transaction | null>(null);
+const isSaving = ref(false);
+const formError = ref("");
 const isAlertOpen = ref(false);
 const transactionToDelete = ref<Transaction | null>(null);
 
@@ -143,28 +147,39 @@ onMounted(async () => {
 
 function openAddModal() {
   editingTransaction.value = null;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function openEditModal(transaction: Transaction) {
   editingTransaction.value = transaction;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function closeModal() {
   isModalOpen.value = false;
   editingTransaction.value = null;
+  formError.value = "";
 }
 
 async function handleSave(transactionData: Partial<Transaction>) {
-  if (editingTransaction.value) {
-    await transactionsStore.updateTransaction(editingTransaction.value.id, transactionData);
-  } else {
-    await transactionsStore.addTransaction(
-      transactionData as Omit<Transaction, "id" | "createdAt" | "updatedAt">,
-    );
+  isSaving.value = true;
+  formError.value = "";
+  try {
+    if (editingTransaction.value) {
+      await transactionsStore.updateTransaction(editingTransaction.value.id, transactionData);
+    } else {
+      await transactionsStore.addTransaction(
+        transactionData as Omit<Transaction, "id" | "createdAt" | "updatedAt">,
+      );
+    }
+    closeModal();
+  } catch {
+    formError.value = "The transaction could not be saved. Please try again.";
+  } finally {
+    isSaving.value = false;
   }
-  closeModal();
 }
 
 function confirmDelete(transaction: Transaction) {

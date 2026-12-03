@@ -55,7 +55,13 @@
       </ion-card>
 
       <ion-modal :is-open="isModalOpen" @did-dismiss="closeModal">
-        <CategoryForm :category="editingCategory" @save="handleSave" @cancel="closeModal" />
+        <CategoryForm
+          :category="editingCategory"
+          :saving="isSaving"
+          :error="formError"
+          @save="handleSave"
+          @cancel="closeModal"
+        />
       </ion-modal>
 
       <ion-alert
@@ -141,6 +147,8 @@ const currencies = ["USD", "EUR", "GBP", "MYR", "IDR", "SGD", "JPY", "INR", "AUD
 
 const isModalOpen = ref(false);
 const editingCategory = ref<Category | null>(null);
+const isSaving = ref(false);
+const formError = ref("");
 const isAlertOpen = ref(false);
 const categoryToDelete = ref<Category | null>(null);
 const isErrorToastOpen = ref(false);
@@ -169,26 +177,37 @@ async function changeCurrency(event: CustomEvent) {
 
 function openAddModal() {
   editingCategory.value = null;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function openEditModal(category: Category) {
   editingCategory.value = category;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function closeModal() {
   isModalOpen.value = false;
   editingCategory.value = null;
+  formError.value = "";
 }
 
 async function handleSave(data: Omit<Category, "id">) {
-  if (editingCategory.value) {
-    await categoriesStore.updateCategory(editingCategory.value.id, data);
-  } else {
-    await categoriesStore.addCategory(data);
+  isSaving.value = true;
+  formError.value = "";
+  try {
+    if (editingCategory.value) {
+      await categoriesStore.updateCategory(editingCategory.value.id, data);
+    } else {
+      await categoriesStore.addCategory(data);
+    }
+    closeModal();
+  } catch {
+    formError.value = "The category could not be saved. Please try again.";
+  } finally {
+    isSaving.value = false;
   }
-  closeModal();
 }
 
 function confirmDelete(category: Category) {

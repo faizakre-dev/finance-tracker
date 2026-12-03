@@ -44,6 +44,8 @@
           :budget="editingBudget"
           :month="selectedMonth"
           :categories="categories"
+          :saving="isSaving"
+          :error="formError"
           @save="handleSave"
           @cancel="closeModal"
         />
@@ -94,6 +96,8 @@ const settingsStore = useSettingsStore();
 const selectedMonth = ref(getCurrentMonth());
 const isModalOpen = ref(false);
 const editingBudget = ref<Budget | null>(null);
+const isSaving = ref(false);
+const formError = ref("");
 const isAlertOpen = ref(false);
 const budgetToDelete = ref<Budget | null>(null);
 
@@ -131,26 +135,37 @@ onMounted(async () => {
 
 function openAddModal() {
   editingBudget.value = null;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function openEditModal(budget: Budget) {
   editingBudget.value = budget;
+  formError.value = "";
   isModalOpen.value = true;
 }
 
 function closeModal() {
   isModalOpen.value = false;
   editingBudget.value = null;
+  formError.value = "";
 }
 
 async function handleSave(data: Omit<Budget, "id">) {
-  if (editingBudget.value) {
-    await budgetsStore.updateBudget(editingBudget.value.id, data);
-  } else {
-    await budgetsStore.addBudget(data);
+  isSaving.value = true;
+  formError.value = "";
+  try {
+    if (editingBudget.value) {
+      await budgetsStore.updateBudget(editingBudget.value.id, data);
+    } else {
+      await budgetsStore.addBudget(data);
+    }
+    closeModal();
+  } catch {
+    formError.value = "The budget could not be saved. Please try again.";
+  } finally {
+    isSaving.value = false;
   }
-  closeModal();
 }
 
 function confirmDelete(budget: Budget) {
