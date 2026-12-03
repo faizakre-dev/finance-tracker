@@ -65,6 +65,13 @@
         :buttons="alertButtons"
         @did-dismiss="closeAlert"
       ></ion-alert>
+      <ion-toast
+        :is-open="isErrorToastOpen"
+        :message="deleteError"
+        color="danger"
+        :duration="4000"
+        @did-dismiss="isErrorToastOpen = false"
+      ></ion-toast>
     </ion-content>
   </ion-page>
 </template>
@@ -88,6 +95,7 @@ import {
   IonIcon,
   IonModal,
   IonAlert,
+  IonToast,
 } from "@ionic/vue";
 import { add } from "ionicons/icons";
 import {
@@ -108,6 +116,7 @@ import { ref, computed, onMounted } from "vue";
 import CategoryForm from "@/components/CategoryForm.vue";
 import { useCategoriesStore } from "@/stores/categories";
 import { useSettingsStore } from "@/stores/settings";
+import { CategoryInUseError } from "@/repositories/repository";
 import type { Category } from "@/repositories/types";
 
 const iconMap: Record<string, string> = {
@@ -134,6 +143,8 @@ const isModalOpen = ref(false);
 const editingCategory = ref<Category | null>(null);
 const isAlertOpen = ref(false);
 const categoryToDelete = ref<Category | null>(null);
+const isErrorToastOpen = ref(false);
+const deleteError = ref("");
 
 const categories = computed(() => categoriesStore.categories);
 const settings = computed(() => settingsStore.settings);
@@ -192,7 +203,15 @@ function closeAlert() {
 
 async function deleteCategory() {
   if (categoryToDelete.value) {
-    await categoriesStore.deleteCategory(categoryToDelete.value.id);
+    try {
+      await categoriesStore.deleteCategory(categoryToDelete.value.id);
+    } catch (error) {
+      deleteError.value =
+        error instanceof CategoryInUseError
+          ? "This category is used by transactions or budgets. Reassign them before deleting it."
+          : "The category could not be deleted. Please try again.";
+      isErrorToastOpen.value = true;
+    }
   }
   closeAlert();
 }

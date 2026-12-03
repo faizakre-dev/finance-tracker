@@ -50,6 +50,25 @@ describe("CategoryRepository", () => {
     expect(deleted).toBe(true);
     expect(await categoryRepository.getById(created.id)).toBeNull();
   });
+
+  it("blocks deleting categories referenced by transactions", async () => {
+    const category = await categoryRepository.create({
+      name: "Referenced",
+      type: "expense",
+      icon: "wallet",
+      color: "#ff0000",
+    });
+    await transactionRepository.create({
+      type: "expense",
+      amount: 25,
+      categoryId: category.id,
+      date: "2026-10-05",
+    });
+
+    await expect(categoryRepository.delete(category.id)).rejects.toThrow(
+      "Category is referenced by transactions or budgets",
+    );
+  });
 });
 
 describe("TransactionRepository", () => {

@@ -7,6 +7,13 @@ const TRANSACTIONS_KEY = "transactions:v1";
 const BUDGETS_KEY = "budgets:v1";
 const SETTINGS_KEY = "settings:v1";
 
+export class CategoryInUseError extends Error {
+  constructor() {
+    super("Category is referenced by transactions or budgets");
+    this.name = "CategoryInUseError";
+  }
+}
+
 const DEFAULT_CATEGORIES: Category[] = [
   { id: "cat-food", name: "Food & Dining", type: "expense", icon: "restaurant", color: "#f59e0b" },
   { id: "cat-groceries", name: "Groceries", type: "expense", icon: "basket", color: "#10b981" },
@@ -78,6 +85,16 @@ export class CategoryRepository {
     const categories = await this.getAll();
     const filtered = categories.filter((c) => c.id !== id);
     if (filtered.length === categories.length) return false;
+    const [transactions, budgets] = await Promise.all([
+      transactionRepository.getAll(),
+      budgetRepository.getAll(),
+    ]);
+    if (
+      transactions.some((transaction) => transaction.categoryId === id) ||
+      budgets.some((budget) => budget.categoryId === id)
+    ) {
+      throw new CategoryInUseError();
+    }
     localStorageAdapter.set(CATEGORIES_KEY, filtered);
     return true;
   }
